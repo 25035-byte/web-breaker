@@ -465,8 +465,9 @@
         return;
       }
 
-      const breakableRemaining = !this.level.boss && this.bricks.some((brick) => brick.alive && !brick.unbreakable);
-      if (!breakableRemaining && this.clearDelay < 0) {
+      // Boss sectors end only through bossDefeated(); their defense bricks are optional.
+      const breakableRemaining = this.bricks.some((brick) => brick.alive && !brick.unbreakable);
+      if (!this.level.boss && !breakableRemaining && this.clearDelay < 0) {
         this.clearDelay = 1.05;
         this.shake = Math.max(this.shake, 5);
         this.particles.floatText(
